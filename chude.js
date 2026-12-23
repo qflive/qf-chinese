@@ -134,7 +134,7 @@ window.CHUDE=[
 你知道吗？|nǐ zhī-dào ma|Bạn biết không?
 请帮我拿一下。|qǐng bāng wǒ ná yí-xià|Cầm giúp tôi một chút.
 这个怎么用？|zhè-ge zěn-me yòng|Cái này dùng thế nào?
-我找不到。|wǒ zhǎo bú dào|Tôi tìm không thấy.`},
+我找不到。|wǒ zhǎo-bu-dào|Tôi tìm không thấy.`},
 {id:'an',c:1,t:'Ăn uống',d:`吃饭|chī-fàn|ăn cơm
 喝|hē|uống
 水|shuǐ|nước
@@ -567,7 +567,7 @@ window.CHUDE=[
 我要去医院。|wǒ yào qù yī-yuàn|Tôi muốn đi bệnh viện.
 这个药怎么吃？|zhè-ge yào zěn-me chī|Thuốc này uống thế nào?
 多喝热水。|duō hē rè shuǐ|Uống nhiều nước ấm vào.
-好好休息。|hǎo-hāo xiū-xi|Nghỉ ngơi cho khỏe nhé.
+好好休息。|hǎo-hǎo xiū-xi|Nghỉ ngơi cho khỏe nhé.
 你好点了吗？|nǐ hǎo diǎn le ma|Bạn đỡ hơn chưa?`},
 {id:'mang',c:2,t:'Điện thoại và mạng',d:`打电话|dǎ diàn-huà|gọi điện
 接电话|jiē diàn-huà|nghe máy
@@ -956,7 +956,7 @@ window.CHUDE=[
 借|jiè|vay, mượn
 还钱|huán qián|trả nợ
 签名|qiān-míng|ký tên
-身份证|shēn-fèn-zhèng|chứng minh thư
+身份证|shēn-fèn-zhèng|căn cước, giấy tờ tùy thân
 收据|shōu-jù|biên lai
 手续费|shǒu-xù-fèi|phí thủ tục
 万|wàn|vạn, mười nghìn
@@ -1000,7 +1000,7 @@ window.CHUDE=[
 几点退房？|jǐ diǎn tuì-fáng|Mấy giờ trả phòng?
 我的行李丢了。|wǒ de xíng-li diū le|Hành lý của tôi bị mất rồi.
 可以寄存行李吗？|kě-yǐ jì-cún xíng-li ma|Gửi hành lý ở đây được không?
-我来旅游的。|wǒ lái lǚ-yóu de|Tôi đến du lịch.
+我是来旅游的。|wǒ shì lái lǚ-yóu de|Tôi đến du lịch.
 我住一个星期。|wǒ zhù yí ge xīng-qī|Tôi ở một tuần.
 请帮我叫出租车。|qǐng bāng wǒ jiào chū-zū-chē|Gọi giúp tôi một xe taxi.`},
 {id:'tet',c:3,t:'Lễ Tết và chúc mừng',d:`春节|chūn-jié|Tết Nguyên đán

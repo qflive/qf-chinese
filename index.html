@@ -37,7 +37,7 @@ main>section{flex:1;min-height:0;display:flex;flex-direction:column}
 #film{display:none;width:auto;max-width:100%;min-height:44px;margin:-9px auto;font:700 17px "Noto Sans",sans-serif;color:#f3dc9c;background:none;border:0;border-radius:8px;padding:4px 8px;text-align:center;text-overflow:ellipsis}#film option{color:#0d2747;background:#fff}
 body[data-tab=watch] #film{display:block}body[data-tab=watch] h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .panel{flex:1;min-height:0;overflow-y:auto;padding:10px 16px 18px;-webkit-overflow-scrolling:touch}
-.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#c-flow{grid-column:span 2}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#c-flow{grid-column:span 2}.tops.s button{min-height:54px;align-content:center}
 .chips button{min-height:42px;border:1.5px solid var(--line);border-radius:10px;font-size:13px;font-weight:600;line-height:1.2}
 .chips [aria-pressed=true]{background:var(--navy);border-color:var(--gold);color:#f6ebc8}
 .line{text-align:center;padding:8px 0;border-bottom:2px solid var(--gold)}
@@ -105,7 +105,7 @@ input,textarea{width:100%;font:16px/1.5 "Noto Sans","Noto Sans SC",sans-serif;co
 @media(min-width:820px){#watch{display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1.15fr) minmax(0,1fr)}#watch>.stage,#watch>.stage.vid{height:100%;border-bottom:0;border-right:4px solid var(--gold)}#watch .ctl{grid-column:1/-1}.zh{font-size:30px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 header h1{font-size:clamp(13px,3.95vw,20px);white-space:nowrap}
-header{padding-top:calc(9px + env(safe-area-inset-top))}nav{padding-bottom:env(safe-area-inset-bottom)}
+header{padding-top:calc(9px + env(safe-area-inset-top))}nav{padding-bottom:env(safe-area-inset-bottom)}@media(display-mode:standalone){html,body,.app{height:100vh}}
 </style><script>window.QF_OFF=true</script><script src="chude.js"></script><script src="canh.js"></script><script src="phim.js"></script></head><body>
 <div class="app">
 <header><h1>Tí Tồ &amp; Tí Te học tiếng Trung – QF Chinese</h1><select id="film" aria-label="Chọn phim"></select></header>
@@ -253,7 +253,7 @@ const boi1=(syl,t,t0=t)=>{let b=syl.toLowerCase().normalize('NFD').replace(/[\u0
   return mark(o,t===2?'\u0301':t===3?'\u0309':'')};
 // ws: danh sách từ; dấu câu ngắt nhịp biến điệu
 const boi=(ws,cap)=>{const q=[];for(const w of ws)w.p?w.p.split(/\s+/).filter(Boolean).forEach(x=>q.push({x,t:tone(x),r:tone(x)})):q.push({z:w.h});
-  for(let k=q.length-2;k>=0;k--)if(q[k].r===3&&q[k+1].r===3||/^bù$/i.test(q[k].x||'')&&q[k+1].r===4)q[k].r=2;
+  for(let k=q.length-2;k>=0;k--)if(/^nǎ$/i.test(q[k].x||'')&&q[k+1].x==='li'||q[k].r===3&&q[k+1].r===3||/^bù$/i.test(q[k].x||'')&&q[k+1].r===4)q[k].r=2;
   let up=cap,o='';for(const y of q){if(y.z){o+={'，':',','。':'.','？':'?','！':'!'}[y.z]||y.z;if(/[。？！?!]/.test(y.z))up=cap;continue}
     let b=boi1(y.x,y.r,y.t);if(up){b=b[0].toUpperCase()+b.slice(1);up=false}o+=(o?' ':'')+`<span class="t${y.t}">${esc(b)}</span>`}return o};
 const words=l=>{const seen=new Set();return l.words.map((w,k)=>({...w,k})).filter(w=>w.v&&!seen.has(w.h)&&seen.add(w.h))};
@@ -297,18 +297,19 @@ const syn=window.speechSynthesis;let tts=null,voices=[],mute=false,keep;
 window.claude?.use?.('tts').then(t=>tts=t).catch(()=>{});
 const loadV=()=>voices=syn?.getVoices()||[];loadV();syn?.addEventListener?.('voiceschanged',loadV);
 const est=t=>(700+t.length*230)/S.speed;
-const hush=()=>{document.querySelectorAll('video').forEach(v=>v.pause());try{syn?.cancel()}catch{}try{tts?.stop()}catch{}};
-function speak(t,who,me){hush();return new Promise(res=>{let done=false,begun=false;const fin=()=>{if(!done){done=true;clearTimeout(a);clearTimeout(z);res()}};
+const hush=()=>{document.querySelectorAll('video').forEach(v=>v.pause());try{if(!syn||syn.speaking===false&&syn.pending===false);else syn.cancel()}catch{}try{tts?.stop()}catch{}};
+const near=a=>navigator.onLine===false&&a.some(v=>v.localService)?a.filter(v=>v.localService):a; // tắt mạng thì chỉ dùng giọng có sẵn trong máy
+function speak(t,who,me){hush();loadV();return new Promise(res=>{let done=false,begun=false;const fin=()=>{if(!done){done=true;clearTimeout(a);clearTimeout(z);res()}};
   const other=()=>{if(done)return;if(me!==run)return fin();done=true;clearTimeout(a);clearTimeout(z);try{syn?.cancel()}catch{}
-    const quiet=()=>{mute=true;const n=$('vnote');if(n)n.textContent='Chưa nghe được giọng đọc tiếng Trung trên máy này. Hãy kiểm tra âm lượng hoặc mở bằng Safari.';setTimeout(res,est(t))};
+    const quiet=()=>{mute=true;const n=$('vnote');if(n)n.textContent='Chưa nghe được giọng đọc tiếng Trung trên máy này. '+(window.QF_OFF?'Hãy kiểm tra âm lượng, hoặc xem mục Giọng đọc ở tab Thêm.':'Hãy kiểm tra âm lượng hoặc mở bằng Safari.');setTimeout(res,est(t))};
     tts?tts.speak(t,{rate:Math.max(.7,S.speed*.9)}).then(res,()=>me===run?quiet():res()):quiet()};
-  let a,z;const zh=voices.filter(v=>/^zh[-_]?(CN|Hans)|^cmn/i.test(v.lang));
+  let a,z;const zh=near(voices.filter(v=>/^zh[-_]?(CN|Hans)|^cmn/i.test(v.lang)));
   if(!syn||voices.length&&!zh.length)return other();
   const u=keep=new SpeechSynthesisUtterance(t);u.lang='zh-CN';if(zh.length)u.voice=zh.find(v=>/ting|xiaoxiao|google/i.test(v.name))||zh[0];
-  u.rate=.9*S.speed;u.pitch=who==='m'?.75:who==='to'?1.05:who==='te'?1.45:1.15;u.onstart=()=>{begun=true};u.onend=fin;u.onerror=()=>me===run&&!begun?other():fin();
-  a=setTimeout(()=>begun||other(),2500);z=setTimeout(fin,est(t)*3+4000);syn.speak(u)})}
+  u.rate=.9*S.speed;u.pitch=who==='m'?.75:who==='to'?1.05:who==='te'?1.45:1.15;u.onstart=()=>{begun=true};u.onend=fin;u.onerror=e=>me===run&&!begun?/cancel|interrupt/.test(e?.error||'')?0:other():fin();
+  a=setTimeout(()=>{if(begun||done)return;if(tts||me!==run)return other();try{syn.cancel();syn.speak(u)}catch{}a=setTimeout(()=>begun||other(),2500)},2500);z=setTimeout(fin,est(t)*3+4000);syn.speak(u)})}
 // đọc nghĩa bằng giọng Việt của máy; máy không có thì bỏ qua và báo
-function speakVi(t,me){const v=voices.filter(v=>/^vi/i.test(v.lang));if(!syn||!v.length){const n=$('vnote');if(n)n.textContent='Máy này chưa có giọng đọc tiếng Việt nên phần nghĩa chỉ hiện bằng chữ.';return nap(1200)}
+function speakVi(t,me){loadV();const v=near(voices.filter(v=>/^vi/i.test(v.lang)));if(!syn||!v.length){const n=$('vnote');if(n)n.textContent='Máy này chưa có giọng đọc tiếng Việt nên phần nghĩa chỉ hiện bằng chữ.';return nap(1200)}
   hush();return new Promise(res=>{const u=keep=new SpeechSynthesisUtterance(t);u.lang='vi-VN';u.voice=v[0];const z=setTimeout(res,3000+t.length*250);u.onend=u.onerror=()=>{clearTimeout(z);res()};syn.speak(u)})}
 const nap=ms=>new Promise(r=>setTimeout(r,ms));
 const turn=ms=>{const e=$('stage').querySelector('.turn');if(!e)return;e.hidden=!ms;if(ms)e.innerHTML=`Đến lượt bạn nói theo<i style="animation-duration:${ms}ms"></i>`};
@@ -326,7 +327,7 @@ async function play(){stop();S.i=i;const me=run;playing=true;if(S.opt.flow)awake
   playing=false;awake(false);draw()}
 // chuyển sang phim kế, hết danh sách thì quay lại phim đầu
 function hop(d){const k=FILMS.findIndex(f=>f.id===S.les);if(k<0)return false;S.les=FILMS[(k+d+FILMS.length)%FILMS.length].id;lines=bag();i=d>0?0:lines.length-1;pick=-1;shown=true;store();return true}
-let lock=null;async function awake(on){try{if(on&&!lock)lock=await navigator.wakeLock.request('screen');else if(!on&&lock){const l=lock;lock=null;l.release()}}catch{lock=null}}
+let lock=null;async function awake(on){try{if(on&&!lock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null)}else if(!on&&lock){const l=lock;lock=null;l.release()}}catch{lock=null}}
 
 async function one(k){stop();const me=run;i=k;pick=-1;shown=true;store();playing=true;$('panel').scrollTop=0;draw(lines[i].who);await sound(lines[i],me,$('vd'));if(me!==run)return;playing=false;draw()}
 async function word(l,k,redraw){stop();const me=run;pick=k;redraw();await speak(l.words[k].h,'f',me);}
@@ -336,7 +337,9 @@ $('go').onclick=()=>{if(playing){stop();shown=true;draw()}else{if(i===lines.leng
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
 $('spd').onclick=()=>{S.speed={1:1.25,1.25:.5,.5:.75,.75:1}[S.speed]||1;store();if(playing)play();else draw()};
 $('save').onclick=()=>{const l=lines[i],t=text(l);S.saved=isSaved(l)?S.saved.filter(x=>text(x)!==t):[l,...S.saved];store();draw(playing&&$('stage').querySelector('.turn').hidden?l.who:'')};
-$('film').onchange=e=>load(e.target.value);
+$('film').onchange=e=>{const on=playing&&S.opt.flow;load(e.target.value);if(on)play()};
+// quay lại app sau khi khóa máy hoặc chuyển app: đọc lại câu đang dở
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&playing&&tab==='watch'&&!syn?.speaking&&S.opt.flow)play()});
 $('chips').onclick=e=>{const o=e.target.dataset.o;if(!o)return;S.opt[o]=o==='boi'?S.opt.boi===false:!S.opt[o];if(S.opt[o]){if(o==='flow')S.opt.echo=S.opt.loop=false;if(o==='echo'||o==='loop')S.opt.flow=false}store();
   if(o==='flow'&&S.opt.flow||playing&&/first|flow|echo|loop|viet/.test(o))play();else draw(playing&&$('stage').querySelector('.turn').hidden?lines[i].who:'')};
 $('body').onclick=e=>{if(e.target.id==='rv'){shown=true;return draw(lines[i].who)}const n=e.target.closest('[data-l]');if(n)return one(+n.dataset.l);if(e.target.closest('[data-again]'))return one(i);const b=e.target.closest('[data-k]');if(b)word(lines[i],+b.dataset.k,draw)};
@@ -559,7 +562,7 @@ $('mvset').onclick=()=>{try{const t=$('mvt').value.replace(/\s/g,'');if(!t.start
 const OFF=!!window.QF_OFF;
 let rp=null; // {f: phim, w: vai của app, n: câu tới, open}
 function drawRole(){$('tf').hidden=true;const box=$('tk');if(!rp){$('tkc').innerHTML='';$('tkc').dataset.k='';
-    box.innerHTML=`<h2>Đóng vai trò chuyện</h2><p>Chọn bạn nói cùng, rồi chọn tình huống. Bạn ấy nói trước, tới lượt thì bạn nói to câu của mình.</p><div class="who">${['to','te'].map(w=>`<button data-w="${w}" aria-pressed="${buddy===w}"><img src="ti-${w}.webp" alt="">${NAME[w]}</button>`).join('')}</div>${[...new Set(FILMS.map(f=>f.gr))].map(g=>`<h2>${g}</h2><div class="tops" style="margin-bottom:18px">${FILMS.map((f,k)=>f.gr===g?`<button data-f="${k}"><b>${f.t}</b></button>`:'').join('')}</div>`).join('')}<p class="note">App không nghe được giọng bạn nên chưa chấm phát âm.</p>`;return}
+    box.innerHTML=`<h2>Đóng vai trò chuyện</h2><p>Chọn bạn nói cùng, rồi chọn tình huống. Bạn ấy nói trước, tới lượt thì bạn nói to câu của mình.</p><div class="who">${['to','te'].map(w=>`<button data-w="${w}" aria-pressed="${buddy===w}"><img src="ti-${w}.webp" alt="">${NAME[w]}</button>`).join('')}</div>${[...new Set(FILMS.map(f=>f.gr))].map(g=>`<h2>${g}</h2><div class="tops s" style="margin-bottom:18px">${FILMS.map((f,k)=>f.gr===g?`<button data-f="${k}"><b>${f.t}</b></button>`:'').join('')}</div>`).join('')}<p class="note">App không nghe được giọng bạn nên chưa chấm phát âm.</p>`;return}
   const f=rp.f,L=f.lines,l=L[rp.n],mine=l&&(l.who==='m'?'to':'te')!==rp.w;
   if($('tkc').dataset.k!=='r'+f.id){$('tkc').dataset.k='r'+f.id;$('tkc').innerHTML=`<div class="cast">${CANH(L[0].bg||'congvien')}<img class="to" src="ti-to.webp" alt="Tí Tồ"><img class="te" src="ti-te.webp" alt="Tí Te"></div>`}
   const bb=(x,k)=>`<button class="bub ${(x.who==='m'?'to':'te')===rp.w?'':'me'}" data-n="${k}"><span class="han">${esc(text(x))}</span><span class="py">${pyLine(x)}</span>${S.opt.boi!==false?`<span class="boi">${boi(x.words,true)}</span>`:''}<small>${esc(x.vi)}</small></button>`;
