@@ -37,7 +37,7 @@ main>section{flex:1;min-height:0;display:flex;flex-direction:column}
 #film{display:none;width:auto;max-width:100%;min-height:44px;margin:-9px auto;font:700 17px "Noto Sans",sans-serif;color:#f3dc9c;background:none;border:0;border-radius:8px;padding:4px 8px;text-align:center;text-overflow:ellipsis}#film option{color:#0d2747;background:#fff}
 body[data-tab=watch] #film{display:block}body[data-tab=watch] h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .panel{flex:1;min-height:0;overflow-y:auto;padding:10px 16px 18px;-webkit-overflow-scrolling:touch}
-.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.tops.s button{min-height:54px;align-content:center}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.fb+.fb{margin-top:8px}.tops.s button{min-height:54px;align-content:center}
 .chips button{min-height:42px;border:1.5px solid var(--line);border-radius:10px;font-size:13px;font-weight:600;line-height:1.2}
 .chips [aria-pressed=true]{background:var(--navy);border-color:var(--gold);color:#f6ebc8}
 .line{text-align:center;padding:8px 0;border-bottom:2px solid var(--gold)}
@@ -217,8 +217,10 @@ film('pho','pho','Hỏi đường',[
 ['m','Mình đi cùng bạn nhé!','我|wǒ|tôi, mình|ngã;跟|gēn|với, cùng|;你|nǐ|bạn|nhĩ;一起|yì qǐ|cùng nhau|nhất khởi;去|qù|đi|khứ;吧|ba|nhé (cuối câu)|;！',['跟 + người + 一起','Cùng với ai làm gì.']],
 ['f','Bạn tốt quá, cảm ơn bạn!','你|nǐ|bạn|nhĩ;真|zhēn|thật là|chân;好|hǎo|tốt|hảo;，;谢谢|xiè xie|cảm ơn|tạ tạ;你|nǐ|bạn|nhĩ;！',['谢谢 + người','谢谢你 là “cảm ơn bạn”, lịch sự hơn thì nói 谢谢您.']]])];
 DEMO.forEach(l=>l.bg='dem');FILMS.push({id:'dem',t:'Đêm trăng',lines:DEMO});
-FILMS.forEach(f=>f.gr=/chao|dem/.test(f.id)?'Nói chuyện với bạn bè':'Ra ngoài');
-{const a=[...FILMS,...(window.PHIM||[])],gs=[...new Set(a.map(f=>f.gr))];FILMS.splice(0,FILMS.length,...gs.flatMap(g=>a.filter(f=>f.gr===g)))}
+// xếp phim theo thứ tự bài học; gr: nhóm, bai: tên bài
+{const a=[...FILMS,...(window.PHIM||[])],T=Object.fromEntries((window.CHUDE||[]).map(t=>[t.id,t])),o=[];
+  for(const b in window.PHIMBAI||{})for(const id of PHIMBAI[b]){const f=a.find(x=>x.id===id);if(f){f.gr=T[b]?'Chặng '+T[b].c:'Nhập môn';f.bai=T[b]?T[b].t:'Bài nhập môn';o.push(f)}}
+  FILMS.splice(0,FILMS.length,...o)}
 const text=l=>l.words.map(w=>w.h).join('');
 const KEY='hoc-phim-1';let db={};try{db=JSON.parse(localStorage[KEY]||'{}')}catch{}
 const S=Object.assign({opt:{echo:true,first:false,loop:false,big:false},speed:1,saved:[FILMS[0].lines[1],DEMO[4]],lines:null,les:'chao',i:0},db);if(!db.les||/^(vid|demo)$/.test(S.les)){S.les=S.les==='demo'?'dem':'chao';S.i=0}
@@ -288,7 +290,7 @@ function draw(talk=''){const l=lines[i];drawStage(l.who,talk);
   <h3>Tất cả câu</h3><div class="all">${lines.map((x,k)=>`<button data-l="${k}" class="${k===i?'on':''}"><span class="han">${esc(text(x))}</span><small>${esc(x.vi)}</small></button>`).join('')}</div>
   <div class="key"><span class="t1"><b>ā</b> ngang, cao</span><span class="t2"><b>á</b> đi lên</span><span class="t3"><b>ǎ</b> xuống rồi lên</span><span class="t4"><b>à</b> xuống mạnh</span></div>
   ${S.opt.boi!==false?'<p class="note">Âm bồi chỉ gần đúng, để bạn dễ đọc lúc đầu. Màu cho biết thanh điệu; “sch”, “str”, “th”, “kh” là âm bật hơi mạnh. Hãy nghe và sửa theo giọng phim.</p>':''}
-  <p class="note" id="vnote">${l.img?'Hình và giọng gốc từ video của bạn. Chạm vào từng từ thì nghe giọng máy đọc chậm rõ.':'Tí Tồ và Tí Te đọc bằng giọng máy.'}</p>`
+  <p class="note" id="vnote">${l.img?'Hình và giọng gốc từ video của bạn. Chạm vào từng từ thì nghe giọng máy đọc chậm rõ.':(FILMS.find(f=>f.id===S.les)?.bai?'Phim này đi với bài “'+FILMS.find(f=>f.id===S.les).bai+'”. ':'')+'Tí Tồ và Tí Te đọc bằng giọng máy.'}</p>`
   :`<div class="line wait">Nghe trước, chữ sẽ hiện sau khi nói xong.<button class="btn alt" id="rv">Hiện chữ ngay</button></div>`;
   const op=([k,t])=>`<option value="${k}" ${k===S.les?'selected':''}>${esc(t)}</option>`,mine=[...ups.map(u=>['up:'+u.id,u.title]),...(S.lines?[['own','Lời thoại của bạn']]:[])];
   const fs=(mine.length?`<optgroup label="Bài của bạn">${mine.map(op).join('')}</optgroup>`:'')+[...new Set(FILMS.map(f=>f.gr))].map(g=>`<optgroup label="${g}">${FILMS.filter(f=>f.gr===g).map(f=>op([f.id,f.t])).join('')}</optgroup>`).join('');if($('film').dataset.h!==fs){$('film').dataset.h=fs;$('film').innerHTML=fs}
@@ -471,17 +473,23 @@ const HARD=[['Bật hơi: đặt tay trước miệng, thấy hơi phả ra',[['
 const RULE=[['你好','nǐ-hǎo','Hai thanh 3 liền nhau: chữ trước đọc như thanh 2.'],['不是','bú shì','不 đứng trước thanh 4 đọc là bú.'],['一样','yí-yàng','一 đứng trước thanh 4 đọc là yí, trước thanh 1, 2, 3 đọc là yì.']];
 const newTq=(ok=0,n=0)=>{const a=TSET[Math.random()*TSET.length|0],k=Math.random()*4|0;tq={a,k,ok,n,pick:null}};
 const sr=(h,p,v,u)=>`<button class="snd" data-say="${h}"><span class="han">${h}</span><span><span class="py">${pyS(p)}</span> <span class="boi">${boi(pw(p))}</span><small>${v?v+'. ':''}${u}</small></span></button>`;
+// nút xem phim và đóng vai của một bài học
+const filmBtns=b=>(window.PHIMBAI?.[b]||[]).map(id=>FILMS.find(f=>f.id===id)).filter(Boolean).map(f=>`<button class="btn fb" data-a="phim" data-id="${f.id}">Xem phim: ${f.t}</button>${window.QF_OFF?`<button class="btn alt fb" data-a="vai" data-id="${f.id}">Đóng vai: ${f.t}</button>`:''}`).join('');
 function drawIntro(){if(!tq)newTq();const q=tq;$('top').innerHTML=`<button class="back" data-a="home">‹ Chủ đề</button>${cast('lop')}<h2>Nhập môn: nghe đúng, đọc đúng</h2><p>Học khoảng 15 phút, xem lại vài lần trong tuần đầu. Chạm vào ô để nghe, rồi đọc to theo.</p>
   <h2>1. Bốn thanh điệu</h2><p>Cùng một âm, khác thanh là khác nghĩa.</p><div class="tones">${TONES.map(([h,p,v,d,u],k)=>`<button data-say="${h}" class="t${k+1}"><svg viewBox="0 0 60 44" aria-hidden="true"><path d="${d}"/></svg><span class="han">${h}</span><b>${p}: ${v}</b><small>${u}</small></button>`).join('')}</div><p class="note">Ngoài ra có thanh nhẹ, đọc ngắn và nhẹ, như 吗 (ma) cuối câu hỏi.</p>
   <h2 style="margin-top:22px">2. Luyện tai</h2><p>${q.n?`Đúng ${q.ok} trên ${q.n}. `:''}Nghe rồi chọn thanh.</p><button class="btn alt" data-a="tplay">Nghe âm</button><div class="four">${['ā','á','ǎ','à'].map((x,k)=>`<button data-q="${k}" class="t${k+1} ${q.pick==null?'':k===q.k?'ok':k===q.pick?'no':''}"><b>${x}</b>thanh ${k+1}</button>`).join('')}</div>${q.pick!=null?`<p style="margin-top:10px">${q.pick===q.k?'Đúng rồi.':'Chưa đúng, là thanh '+(q.k+1)+'.'} Chữ vừa nghe là ${q.a[q.k]}.</p><button class="btn" data-a="tnext">Âm khác</button>`:''}
   <h2 style="margin-top:26px">3. Các âm khó với người Việt</h2>${HARD.map(([t,a])=>`<h3 style="margin-left:0">${t}</h3>${a.map(x=>sr(...x)).join('')}`).join('')}
   <h2 style="margin-top:26px">4. Ba quy tắc đổi thanh</h2>${RULE.map(([h,p,u])=>sr(h,p,'',u)).join('')}
-  <button class="btn" data-a="idone">Xong, bắt đầu học từ</button>`}
+  <h2 style="margin-top:26px">5. Nghe trong phim</h2><p>Hai bạn sóc trò chuyện bằng những chữ bạn vừa học. Nghe, rồi nói theo.</p>${filmBtns('intro')}
+  <hr><button class="btn alt" data-a="idone">Xong, bắt đầu học từ</button>`}
 // nhật ký ngày: '#ngày' -> [bit việc đã làm, 0, lúc ghi]; 1 ôn, 2 học mới, 4 nhại phim, 8 trò chuyện
 const mask=(d=today())=>P['#'+d]?.[0]||0;
 const mark1=b=>{const k='#'+today(),m=mask()|b;if(m!==mask()){P[k]=[m,0,Date.now()];keepP();clearTimeout(pt);pt=setTimeout(sync,2500)}};
 const streak=()=>{let d=today(),n=0;if(!mask(d))d--;while(mask(d)){n++;d--}return n};
 const fresh=t=>{const nw=t.items.filter(x=>!P[x.h]),w=nw.filter(x=>!x.sen),q=nw.filter(x=>x.sen),sn=Math.min(q.length,Math.max(3,10-w.length));return[...w.slice(0,10-sn),...q.slice(0,sn)]};
+const introDone=()=>{P['#nhapmon']=[1,0,Date.now()];keepP();clearTimeout(pt);pt=setTimeout(sync,2500)};
+// phim hợp với bài đang học
+const todayFilm=()=>{const t=P['#nhapmon']&&T.findLast?.(t=>t.items.some(x=>P[x.h]));const id=window.PHIMBAI?.[t?t.id:'intro']?.[0];return FILMS.find(f=>f.id===id)||FILMS[0]};
 const nextT=()=>T.find(t=>t.items.some(x=>P[x.h])&&t.items.some(x=>!P[x.h]))||T.find(t=>t.items.some(x=>!P[x.h]));
 let echoes=0,ses=null,cur=null; // ses: {q:[[loại, mục]], n, tot, back}
 // Tí Tồ (to) và Tí Te (te)
@@ -494,18 +502,19 @@ function drawTop(){const n=ALL.filter(done).length,d=due().length;
   if(ses)return drawSes();if(intro)return drawIntro();
   if(cur){const t=cur,nw=fresh(t);$('top').innerHTML=`<button class="back" data-a="home">‹ Tất cả chủ đề</button>${cast(t.id)}<h2>${t.t}</h2><p>Đã học ${t.items.filter(done).length} trên ${t.items.length}. Chạm vào dòng để nghe.</p>
     ${nw.length?`<button class="btn" data-a="new">Học ${nw.length} mục mới</button>`:'<button class="btn" data-a="all">Ôn lại cả chủ đề</button>'}
+    ${filmBtns(t.id)}
     ${OFF?'':'<button class="btn alt" data-a="chat">Trò chuyện về chủ đề này</button>'}
     <div class="list" style="margin-top:14px">${t.items.map((x,k)=>`<div><button class="t" data-h="${k}"><span class="han">${x.h}</span>${show4(x,x.sen)}<small>${x.v}</small></button>${done(x)?'<svg class="i" role="img" aria-label="Đã học" style="color:var(--t2)"><path d="m5 13 4 4L19 7"/></svg>':''}</div>`).join('')}</div>`;return}
   const hi=mask()===15||(mask()&14)===14?['太棒了！','Hôm nay bạn học đủ rồi!']:streak()>1||n?['加油！','Cố lên, học tiếp nào!']:['你好！','Chào bạn, cùng học nhé!'];
   $('top').innerHTML=cast(new Date().getHours()>=19||new Date().getHours()<5?'dem':'congvien','',balloon(...hi))+`<div class="goal"><b>${n}</b> từ và câu đã học, mục tiêu ${GOAL}<div class="meter"><i style="width:${Math.max(n?1:0,n/GOAL*100)}%"></i></div></div>
   ${(()=>{const m=mask(),nt=nextT(),sk=streak(),row=(b,a,t,u,ok=m&b)=>`<button data-a="${a}" class="${ok?'fin':''}"><i>${ok?'<svg class="i" role="img" aria-label="Xong"><path d="m5 13 4 4L19 7"/></svg>':''}</i><span><b>${t}</b><small>${u}</small></span></button>`;
-    return`<h2>Hôm nay, khoảng 30 phút</h2><div class="plan">${P['#nhapmon']?'':row(0,'intro','Bài nhập môn','Làm quen 4 thanh và các âm khó, học trước tiên',0)}${row(1,'due',d?`Ôn ${Math.min(d,20)} mục cũ`:'Ôn mục cũ',d?'Nhìn nghĩa, nói to tiếng Trung':'Hôm nay không có mục nào đến hạn',!d||m&1)}${nt?row(2,'fresh',`Học ${fresh(nt).length} mục mới`,nt.t):''}${row(4,'film','Nhại một đoạn phim','Nói theo ít nhất 5 câu')}${row(8,'talk','Trò chuyện',OFF?'Đóng vai một tình huống, nói ít nhất 3 câu':'Trả lời Claude ít nhất 3 câu')}</div>${sk>1?`<p class="note" style="margin:-8px 0 18px">Bạn đã học ${sk} ngày liên tiếp.</p>`:''}`})()}
+    return`<h2>Hôm nay, khoảng 30 phút</h2><div class="plan">${P['#nhapmon']?'':row(0,'intro','Bài nhập môn','Làm quen 4 thanh và các âm khó, học trước tiên',0)}${row(1,'due',d?`Ôn ${Math.min(d,20)} mục cũ`:'Ôn mục cũ',d?'Nhìn nghĩa, nói to tiếng Trung':'Hôm nay không có mục nào đến hạn',!d||m&1)}${nt?row(2,'fresh',`Học ${fresh(nt).length} mục mới`,nt.t):''}${row(4,'film','Nhại phim: '+todayFilm().t,'Nói theo ít nhất 5 câu')}${row(8,'talk','Trò chuyện',OFF?'Đóng vai một tình huống, nói ít nhất 3 câu':'Trả lời Claude ít nhất 3 câu')}</div>${sk>1?`<p class="note" style="margin:-8px 0 18px">Bạn đã học ${sk} ngày liên tiếp.</p>`:''}`})()}
   ${(()=>{const now=nextT()?.c||3;return CH.map(([a,u],k)=>{const g=T.map((t,q)=>[t,q]).filter(([t])=>t.c===k+1),all=g.flatMap(([t])=>t.items),m=all.filter(done).length;return`<details class="stg" ${now===k+1?'open':''}><summary><b>${a}</b><small>${u}. Đã học ${m} / ${all.length}</small></summary><div class="tops">${g.map(([t,q])=>{const m=t.items.filter(done).length;return`<button data-t="${q}"><b>${t.t}</b><span><small>${m} / ${t.items.length}</small><span class="meter" style="display:block;margin:2px 0 0;height:7px"><i style="width:${m/t.items.length*100}%"></i></span></span></button>`}).join('')}</div></details>`}).join('')})()}
   ${P['#nhapmon']?'<button class="btn alt" data-a="intro">Xem lại bài nhập môn</button>':''}
   <p class="note">Có ${ALL.length} từ và câu. Giọng đọc là giọng máy. Số tháng chỉ là ước chừng nếu học đều mỗi ngày.</p>`}
 function begin(q,back,bit=0){ses={bit,q,tot:q.length,n:0,back,open:false,right:0};drawSes();const[k,x]=q[0];if(k!=='say')hearT(x)}
 function learn(items){const q=[];for(let k=0;k<items.length;k+=5){const g=items.slice(k,k+5);g.forEach(x=>q.push(['new',x]));mix(g).forEach(x=>q.push(['quiz',x]))}mix(items.filter(x=>x.sen)).forEach(x=>q.push(['say',x]));begin(q,cur,2)}
-function drawSes(){const z=ses;if(z.n>=z.q.length){if(z.bit)mark1(z.bit);$('top').innerHTML=cast('congvien','joy',balloon('太棒了！','Giỏi quá!'))+`<h2>Xong lượt này!</h2><p>Bạn đã làm ${z.right} mục đúng ngay. Mục nào sai sẽ hiện lại sớm hơn.</p><button class="btn" data-a="end">Tiếp tục</button>`;return}
+function drawSes(){const z=ses;if(z.n>=z.q.length){if(z.bit)mark1(z.bit);$('top').innerHTML=cast('congvien','joy',balloon('太棒了！','Giỏi quá!'))+`<h2>Xong lượt này!</h2><p>Bạn đã làm ${z.right} mục đúng ngay. Mục nào sai sẽ hiện lại sớm hơn.</p>${z.back?`<h2>Nghe trong phim</h2><p>Tí Tồ và Tí Te dùng các từ của bài này để trò chuyện.</p>${filmBtns(z.back.id)}<hr><button class="btn alt" data-a="end">Học tiếp</button>`:'<button class="btn" data-a="end">Tiếp tục</button>'}`;return}
   const[k,x]=z.q[z.n],bar=`<button class="back" data-a="end">‹ Dừng</button><div class="meter"><i style="width:${z.n/z.q.length*100}%"></i></div>`+cast(TOPIC[x.h],k==='quiz'?'mini':'mid');
   if(k==='new')$('top').innerHTML=bar+`<button class="fc" data-a="hear" aria-label="Nghe lại ${x.h}"><span class="han">${x.h}</span>${show4(x,x.sen)}<span class="vi">${x.v}</span></button><p class="note">Chạm thẻ để nghe lại. Đọc to theo 3 lần rồi bấm tiếp.</p><button class="btn" data-a="next">Tiếp</button>`;
   else if(k==='quiz'){if(!z.op||z.at!==z.n){z.at=z.n;z.pick=null;const seen=new Set([x.v]);z.op=mix([x,...mix(ALL.filter(y=>y.sen===x.sen&&y.h!==x.h&&!seen.has(y.v)&&seen.add(y.v))).slice(0,3)])}
@@ -517,13 +526,15 @@ $('top').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.d
   if(b.dataset.q){if(tq.pick!=null)return;tq.pick=+b.dataset.q;tq.n++;if(tq.pick===tq.k)tq.ok++;return drawIntro()}
   if(a==='intro'){intro=true;tq=null;$('top').scrollTop=0;return drawTop()}
   if(a==='tplay')return void hearT({h:tq.a[tq.k]});if(a==='tnext'){newTq(tq.ok,tq.n);drawIntro();return void hearT({h:tq.a[tq.k]})}
-  if(a==='idone'){P['#nhapmon']=[1,0,Date.now()];keepP();clearTimeout(pt);pt=setTimeout(sync,2500);intro=false;stop();$('top').scrollTop=0;return drawTop()}
+  if(a==='idone'){introDone();intro=false;stop();$('top').scrollTop=0;return drawTop()}
   if(b.dataset.t){cur=T[+b.dataset.t];$('top').scrollTop=0;return drawTop()}
   if(b.dataset.h)return void hearT(cur.items[+b.dataset.h]);
   if(b.dataset.o){if(ses.pick!=null)return;const x=ses.q[ses.n][1];ses.pick=+b.dataset.o;if(ses.op[ses.pick]===x){const lv=P[x.h]?.[0]||0;if(!ses.miss?.has(x.h)){ses.right++;setP(x.h,Math.min(lv+1,6))}else setP(x.h,1)}else{(ses.miss??=new Set).add(x.h);setP(x.h,0);ses.q.push(['quiz',x])}drawSes();$('top').scrollTop=$('top').scrollHeight;return}
   const x=ses?.q[ses.n]?.[1];
   if(a==='home'){cur=null;intro=false;stop();drawTop()}
-  if(a==='new')learn(fresh(cur));if(a==='fresh')learn(fresh(nextT()));if(a==='film'){go('watch');return}if(a==='talk'){go('talk');return}
+  if(a==='new')learn(fresh(cur));if(a==='fresh')learn(fresh(nextT()));if(a==='film'){load(todayFilm().id);return}
+  if(a==='phim'){if(intro)introDone();load(b.dataset.id);play();return}
+  if(a==='vai'){if(intro)introDone();const f=FILMS.find(f=>f.id===b.dataset.id);go('talk');rp={f,w:buddy,n:0,said:0};rAt();return}if(a==='talk'){go('talk');return}
   if(a==='all')begin(mix(cur.items).map(y=>['say',y]),cur);
   if(a==='due'&&due().length)begin(mix(due()).slice(0,20).map(y=>['say',y]),null,1);
   if(a==='chat'){const t=cur;go('talk');startTalk(t)}
