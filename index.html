@@ -34,7 +34,7 @@ main>section{flex:1;min-height:0;display:flex;flex-direction:column}
 .stage.vid{height:min(40vh,440px);background:#0a1626}.stage video{width:100%;height:100%;object-fit:contain;display:block}#watch>.vid .bar{z-index:1}
 .hide{position:absolute;inset:auto 0 0;height:22%;background:#0a1626}.all b{display:block}.all small{display:block}
 .film,.film .cam{position:absolute;inset:0;transform-origin:50% 100%}.film .bg{width:100%;height:100%;display:block}.film img{position:absolute;bottom:3%;height:70%;transform-origin:50% 100%;animation:idle 3.2s ease-in-out infinite alternate}.film .to{left:7%}.film .te{right:7%;animation-delay:-1.4s}.film img.talk{animation:hop .34s ease-in-out infinite alternate}
-#film{display:none;width:auto;max-width:100%;min-height:44px;margin:-9px auto;font:700 17px "Noto Sans",sans-serif;color:#f3dc9c;background:none;border:0;border-radius:8px;padding:4px 8px;text-align:center;text-overflow:ellipsis}#film option{color:#0d2747;background:#fff}
+#film{appearance:none;-webkit-appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f3dc9c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 6px center/18px no-repeat!important;display:none;width:auto;max-width:100%;min-height:44px;margin:-9px auto;font:700 17px "Noto Sans",sans-serif;color:#f3dc9c;background:none;border:0;border-radius:8px;padding:4px 30px;text-align:center;text-overflow:ellipsis}#film option{color:#0d2747;background:#fff}
 body[data-tab=watch] #film{display:block}body[data-tab=watch] h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .panel{flex:1;min-height:0;overflow-y:auto;padding:10px 16px 18px;-webkit-overflow-scrolling:touch}
 .chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.fb+.fb{margin-top:8px}.tops.s button{min-height:54px;align-content:center}
@@ -58,7 +58,7 @@ h3{font-size:16px;margin:16px 6px 4px}dl{margin:0 6px}dt{font-weight:700;color:v
 .all button{display:block;width:100%;text-align:left;padding:8px 6px;border-radius:8px;min-height:44px}.all .on{background:var(--pick)}.all .han{font-size:18px;display:block}.all small{font-size:14px;color:var(--soft)}
 .key{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px;margin:12px 6px 0}.key b{font-size:15px}
 .note{font-size:13px;color:var(--soft);margin:10px 6px 0}
-.ctl{flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;padding:6px 10px;border-top:1px solid var(--line)}
+.ctl{flex:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:center;padding:6px 6px;border-top:1px solid var(--line)}
 .ctl button{min-height:52px;display:grid;justify-items:center;align-content:center;gap:1px;font-size:13px;font-weight:600}
 .ctl .go{width:58px;height:58px;border-radius:50%;background:#c8402f;color:#fff;justify-self:center}
 .ctl .spd{font-size:17px;line-height:24px;font-weight:700}
@@ -120,11 +120,12 @@ header h1{font-size:clamp(13px,3.95vw,20px);white-space:nowrap}
     <div id="body"></div>
   </div>
   <div class="ctl">
-    <button id="prev" aria-label="Câu trước"><svg class="i"><path d="M18 5 8 12l10 7zM5 5v14"/></svg>Trước</button>
     <button id="spd" aria-label="Tốc độ đọc"><span class="spd" id="spdv">1×</span>Tốc độ</button>
+    <button id="prev" aria-label="Đọc câu trước"><svg class="i"><path d="M18 5 8 12l10 7zM5 5v14"/></svg>Trước</button>
+    <button id="redo" aria-label="Đọc lại câu này"><svg class="i"><path d="M4 4v6h6M4.6 10A8 8 0 1 1 4 14"/></svg>Đọc lại</button>
     <button id="go" class="go" aria-label="Phát"></button>
+    <button id="next" aria-label="Đọc câu sau"><svg class="i"><path d="m6 5 10 7-10 7zM19 5v14"/></svg>Sau</button>
     <button id="save" aria-label="Lưu câu này"><svg class="i"><path d="M6 3h12v18l-6-5-6 5z"/></svg><span id="savet">Lưu câu</span></button>
-    <button id="next" aria-label="Câu sau"><svg class="i"><path d="m6 5 10 7-10 7zM19 5v14"/></svg>Sau</button>
   </div>
 </section>
 <section id="add" hidden><div class="page"><div id="off"></div>
@@ -320,7 +321,7 @@ function speakVi(t,me){loadV();const v=near(voices.filter(v=>/^vi/i.test(v.lang)
 const nap=ms=>new Promise(r=>setTimeout(r,ms));
 const turn=ms=>{const e=$('stage').querySelector('.turn');if(!e)return;e.hidden=!ms;if(ms)e.innerHTML=`Đến lượt bạn nói theo<i style="animation-duration:${ms}ms"></i>`};
 function stop(){if(sw>=0)sw=pick=-1;run++;playing=false;hush();turn(0)}
-async function play(){stop();S.i=i;const me=run;playing=true;if(S.opt.flow)awake(true);
+async function play(){stop();S.i=i;const me=run;playing=auto=true;if(S.opt.flow)awake(true);
   for(;;){const l=lines[i];pick=-1;shown=!S.opt.first;draw(l.who);$('panel').scrollTop=0;
     const cur=l.img&&$('vd');await sound(l,me,cur,!S.opt.echo&&!S.opt.loop&&!S.opt.viet&&S.opt.slow===false&&i<lines.length-1);if(me!==run)return;
     shown=true;draw();
@@ -336,7 +337,7 @@ async function play(){stop();S.i=i;const me=run;playing=true;if(S.opt.flow)awake
 function hop(d){const k=FILMS.findIndex(f=>f.id===S.les);if(k<0)return false;S.les=FILMS[(k+d+FILMS.length)%FILMS.length].id;lines=bag();i=d>0?0:lines.length-1;pick=-1;shown=true;store();return true}
 let lock=null;async function awake(on){try{if(on&&!lock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null)}else if(!on&&lock){const l=lock;lock=null;l.release()}}catch{lock=null}}
 
-async function one(k){stop();const me=run;i=k;pick=-1;shown=true;store();playing=true;$('panel').scrollTop=0;draw(lines[i].who);await sound(lines[i],me,$('vd'));if(me!==run)return;if(S.opt.slow!==false){await slowly(lines[i],me);if(me!==run)return}playing=false;draw()}
+async function one(k){stop();auto=false;const me=run;i=k;pick=-1;shown=true;store();playing=true;$('panel').scrollTop=0;draw(lines[i].who);await sound(lines[i],me,$('vd'));if(me!==run)return;if(S.opt.slow!==false){await slowly(lines[i],me);if(me!==run)return}playing=false;draw()}
 // đọc lần 2: chậm, tách từng từ, nghỉ sau mỗi từ để người học đọc theo
 async function slowly(l,me){await nap(500);
   for(let k=0;k<l.words.length;k++){const w=l.words[k];if(me!==run)return;if(!w.v)continue;
@@ -344,17 +345,20 @@ async function slowly(l,me){await nap(500);
     draw();await nap((S.opt.flow?350:700)+w.h.length*(S.opt.flow?150:350)/S.speed)}
   if(me===run){sw=pick=-1;draw()}}
 async function word(l,k,redraw){stop();const me=run;pick=k;redraw();await speak(l.words[k].h,'f',me);}
-function step(d){const was=playing;stop();if(!(S.opt.flow&&(i+d<0||i+d>=lines.length)&&hop(d)))i=Math.max(0,Math.min(lines.length-1,i+d));pick=-1;shown=true;store();was?play():draw()}
+// auto: đang chạy tự động cả bài; nếu không thì mỗi lần bấm chỉ đọc một câu rồi chờ
+let auto=false;
+const again=()=>playing&&auto?play():one(i);
+function step(d){const was=playing&&auto,out=i+d<0||i+d>=lines.length;if(out&&!S.opt.flow)return;stop();if(!(out&&hop(d)))i=Math.max(0,Math.min(lines.length-1,i+d));pick=-1;shown=true;store();$('go').dataset.end='';was?play():one(i)}
 
 $('go').onclick=()=>{if(playing){stop();shown=true;draw()}else{if(i===lines.length-1&&!S.opt.loop&&$('go').dataset.end==='1')i=0;play().then(()=>{$('go').dataset.end=!playing&&i===lines.length-1?'1':''})}};
-$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
-$('spd').onclick=()=>{S.speed={1:1.25,1.25:.5,.5:.75,.75:1}[S.speed]||1;store();if(playing)play();else draw()};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('redo').onclick=again;
+$('spd').onclick=()=>{S.speed={1:1.25,1.25:.5,.5:.75,.75:1}[S.speed]||1;store();if(playing)again();else draw()};
 $('save').onclick=()=>{const l=lines[i],t=text(l);S.saved=isSaved(l)?S.saved.filter(x=>text(x)!==t):[l,...S.saved];store();draw(playing&&$('stage').querySelector('.turn').hidden?l.who:'')};
-$('film').onchange=e=>{const on=playing&&S.opt.flow;load(e.target.value);if(on)play()};
+$('film').onchange=e=>{const on=playing&&auto&&S.opt.flow;load(e.target.value);if(on)play()};
 // quay lại app sau khi khóa máy hoặc chuyển app: đọc lại câu đang dở
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&playing&&tab==='watch'&&!syn?.speaking&&S.opt.flow)play()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&playing&&tab==='watch'&&!syn?.speaking&&S.opt.flow&&auto)play()});
 $('chips').onclick=e=>{const o=e.target.dataset.o;if(!o)return;S.opt[o]=/boi|slow/.test(o)?S.opt[o]===false:!S.opt[o];if(S.opt[o]){if(o==='flow')S.opt.echo=S.opt.loop=false;if(o==='echo'||o==='loop')S.opt.flow=false}store();
-  if(o==='flow'&&S.opt.flow||playing&&/first|flow|echo|loop|viet|slow/.test(o))play();else draw(playing&&$('stage').querySelector('.turn').hidden?lines[i].who:'')};
+  if(o==='flow'&&S.opt.flow)play();else if(playing&&/first|flow|echo|loop|viet|slow/.test(o))again();else draw(playing&&$('stage').querySelector('.turn').hidden?lines[i].who:'')};
 $('body').onclick=e=>{if(e.target.id==='rv'){shown=true;return draw(lines[i].who)}const n=e.target.closest('[data-l]');if(n)return one(+n.dataset.l);if(e.target.closest('[data-again]'))return one(i);const b=e.target.closest('[data-k]');if(b)word(lines[i],+b.dataset.k,draw)};
 
 /* Thêm video */
