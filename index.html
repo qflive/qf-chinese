@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
-<meta name="theme-color" content="#0d2747"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="QF Chinese"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0d2747"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="QF Chinese"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <style>
 :root{color-scheme:light dark;--navy:#0d2747;--gold:#b89a62;--bg:light-dark(#fbf6e9,#0f1b2c);--ink:light-dark(#0d2747,#f4ecd8);--soft:light-dark(#5b5a55,#b4b8bd);--line:light-dark(#dccfb0,#33435a);--pick:light-dark(#f0e4c4,#23354f);--py:light-dark(#7d6130,#dcc08a);
 --t1:light-dark(#1a5fb0,#83b8f5);--t2:light-dark(#23743a,#7fd196);--t3:light-dark(#a04e00,#f2ab62);--t4:light-dark(#b3261e,#ff9c92);--t0:light-dark(#66645e,#b4b8bd)}
@@ -81,13 +81,13 @@ input,textarea{width:100%;font:16px/1.5 "Noto Sans","Noto Sans SC",sans-serif;co
 .list .t .py,.list .t .boi,.list .t small{display:block;line-height:1.4}.all .del{min-height:40px;padding:4px 6px;font-size:14px;color:var(--t4);width:auto}
 .goal b{font-size:40px;line-height:1;color:light-dark(#c8402f,#ff9c7d)}.goal{margin-bottom:18px}
 .tops{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.tops button{text-align:left;background:var(--pick);border-radius:12px;padding:12px;min-height:92px;display:flex;flex-direction:column;justify-content:space-between}.tops b{line-height:1.25}.tops small{font-size:13px}
-.cast{position:relative;height:170px;overflow:hidden;border-radius:16px;margin-bottom:14px;isolation:isolate}.cast .bg{width:100%;height:100%;display:block}.cast img{position:absolute;bottom:3%;height:78%;transform-origin:50% 100%;animation:idle 3.2s ease-in-out infinite alternate;filter:drop-shadow(0 3px 3px #0003)}.cast .to{left:2%}.cast .te{right:2%;animation-delay:-1.4s}
+.cast{position:relative;height:clamp(150px,47vw,250px);overflow:hidden;border-radius:16px;margin-bottom:14px;isolation:isolate}.cast .bg{width:100%;height:100%;display:block}.cast img{position:absolute;bottom:3%;height:78%;transform-origin:50% 100%;animation:idle 3.2s ease-in-out infinite alternate;filter:drop-shadow(0 3px 3px #0003)}.cast .to{left:2%}.cast .te{right:2%;animation-delay:-1.4s}
 @keyframes idle{to{transform:scale(1.012,.985)}}.cast img.speak{animation:hop .34s ease-in-out infinite alternate}@keyframes hop{to{transform:translateY(-5px) rotate(-1.5deg) scale(1.02)}}.cast.joy img{animation:joy .42s ease-out infinite alternate}@keyframes joy{to{transform:translateY(-14px)}}
-.cast.mini{height:112px;margin-bottom:10px}.cast.mid{height:138px;margin-bottom:10px}#tkc .cast{border-radius:0;margin:0;height:132px;border-bottom:4px solid var(--gold)}
+.cast.mini text,.cast.mid text,#tkc .cast text{display:none}.cast.mini{height:112px;margin-bottom:10px}.cast.mid{height:138px;margin-bottom:10px}#tkc .cast{border-radius:0;margin:0;height:132px;border-bottom:4px solid var(--gold)}
 .balloon{position:absolute;left:50%;top:9px;transform:translateX(-50%);background:#fff;color:#0d2747;border-radius:14px;padding:6px 14px;text-align:center;line-height:1.3;max-width:52%;box-shadow:0 2px 6px #0003}.balloon .han{display:block;font-size:19px}.balloon small{font-size:13px;display:block}
 .who{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px}.who button{border:2px solid var(--line);border-radius:14px;padding:8px;font-weight:700;display:grid;justify-items:center}.who img{height:110px}.who [aria-pressed=true]{border-color:#c8402f;background:var(--pick)}.nm{font-size:13px;font-weight:700;color:var(--py);display:block}
 .stg{border-top:2px solid var(--gold);padding:12px 0}.stg summary{cursor:pointer;min-height:44px;margin-bottom:8px}.stg summary b{font-size:18px}.stg summary small{display:block;font-size:14px;color:var(--soft)}
-.tones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tones button{text-align:left;background:var(--pick);border-radius:12px;padding:12px;display:block}.tones svg{width:60px;height:44px;float:right;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round}.tones .han{font-size:28px;display:block}.tones b{display:block}.tones small{display:block;font-size:14px;color:var(--ink);line-height:1.4;margin-top:4px}
+.tones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tones button{position:relative;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;text-align:left;background:var(--pick);border-radius:12px;padding:12px}.tones svg{position:absolute;top:12px;right:12px;width:60px;height:44px;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round}.tones .han{font-size:28px;display:block}.tones b{display:block}.tones small{display:block;font-size:14px;color:var(--ink);line-height:1.4;margin-top:4px}
 .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}.four button{min-height:64px;border:1.5px solid currentColor;border-radius:10px;font-size:14px}.four b{display:block;font-size:22px;line-height:1.2}.four .ok{background:light-dark(#cfe8d2,#1f4a2c)}.four .no{background:light-dark(#f6d0cb,#5a2523)}
 .snd{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;border-bottom:1px solid var(--line);padding:10px 0;min-height:56px}.snd .han{font-size:26px}.snd small{display:block;font-size:14px;color:var(--soft);line-height:1.4}
 .plan{margin:6px 0 20px}.plan button{display:flex;gap:12px;align-items:center;width:100%;min-height:58px;text-align:left;border-bottom:1px solid var(--line)}.plan i{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center}.plan .fin i{background:light-dark(#23743a,#7fd196);border-color:transparent;color:var(--bg)}.plan i svg{width:18px;height:18px;stroke-width:3}.plan b,.plan small{display:block;line-height:1.35}
@@ -105,8 +105,8 @@ input,textarea{width:100%;font:16px/1.5 "Noto Sans","Noto Sans SC",sans-serif;co
 @media(min-width:820px){#watch{display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1.15fr) minmax(0,1fr)}#watch>.stage,#watch>.stage.vid{height:100%;border-bottom:0;border-right:4px solid var(--gold)}#watch .ctl{grid-column:1/-1}.zh{font-size:30px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 header h1{font-size:clamp(13px,3.95vw,20px);white-space:nowrap}
-header{padding-top:calc(9px + env(safe-area-inset-top))}nav{padding-bottom:env(safe-area-inset-bottom)}@media(display-mode:standalone){html,body,.app{height:100vh}}
-</style><script>window.QF_OFF=true</script><script src="chude.js"></script><script src="canh.js"></script><script src="phim.js"></script></head><body>
+/* icon cài từ bản đầu có nền trạng thái trong suốt: iOS làm mờ cả vùng ngay dưới thanh trạng thái nên đẩy tên app xuống thêm */header{padding-top:calc(9px + env(safe-area-inset-top) + min(28px,env(safe-area-inset-top)))}nav{padding-bottom:env(safe-area-inset-bottom)}@media(display-mode:standalone){html,body,.app{height:100vh}}
+</style><script>window.QF_OFF=true;window.QF_VER="24/12/2026"</script><script src="chude.js"></script><script src="canh.js"></script><script src="phim.js"></script></head><body>
 <div class="app">
 <header><h1>Tí Tồ &amp; Tí Te học tiếng Trung – QF Chinese</h1><select id="film" aria-label="Chọn phim"></select></header>
 <main>
@@ -582,12 +582,14 @@ function roleClick(b){const a=b.dataset.a;if(b.dataset.w){buddy=b.dataset.w;try{
   if(a==='out'){stop();rp=null;drawRole();$('tk').scrollTop=0}}
 let offOk=false;
 function drawOff(){const zh=voices.some(v=>/^zh[-_]?(CN|Hans)|^cmn/i.test(v.lang)),home=navigator.standalone||matchMedia('(display-mode:standalone)').matches;
-  $('off').innerHTML=`<h2>Học không cần mạng</h2><div class="msg" style="margin:0 0 14px" id="offs">${offOk?'<b>Đã lưu đủ vào máy.</b> Bạn tắt mạng vẫn học được.':'Đang lưu bài học vào máy. Bạn giữ mạng và chờ một lát…'}</div>
+  $('off').innerHTML=`<h2>Học không cần mạng</h2><div class="msg" style="margin:0 0 14px" id="offs">${offOk?'<b>Đã lưu đủ vào máy.</b> Bạn tắt mạng vẫn học được.':'Đang lưu bài học vào máy. Bạn giữ mạng và chờ một lát…'}${window.QF_VER?`<br><small>Bản ngày ${window.QF_VER}</small>`:''}</div>
   ${home?'':'<p><b>Đưa ra màn hình chính trên iPhone:</b> mở trang này bằng Safari, bấm nút Chia sẻ, chọn “Thêm vào MH chính”. Sau đó mở app từ biểu tượng mới một lần khi có mạng, chờ dòng “Đã lưu đủ vào máy”.</p>'}
   <h2>Giọng đọc</h2><p>${zh?'Máy đã có giọng tiếng Trung.':'Chưa thấy giọng tiếng Trung. Trên iPhone, bạn vào Cài đặt, Trợ năng, Nội dung được đọc, Giọng nói, rồi tải giọng Tiếng Trung khi có mạng.'}</p><button class="btn alt" id="offv">Nghe thử</button><hr>`;
   $('offv').onclick=()=>{stop();speak('你好！我们一起学中文吧。','te',run)}}
 if(OFF){for(const e of[...document.querySelectorAll('#add .page>*')])if(!/^(off|move)$/.test(e.id))e.style.display='none';
-  navigator.serviceWorker?.register('sw.js').catch(()=>{});navigator.serviceWorker?.ready.then(()=>{offOk=true;if(tab==='add')drawOff()});try{navigator.storage?.persist?.()}catch{}
+  const had=navigator.serviceWorker?.controller;navigator.serviceWorker?.register('sw.js').catch(()=>{});
+  // có bản mới: tự mở lại nếu người dùng chưa làm gì dở
+  navigator.serviceWorker?.addEventListener('controllerchange',()=>{if(had&&!playing&&!ses&&!rp&&!intro&&tab==='topic')location.reload()});navigator.serviceWorker?.ready.then(()=>{offOk=true;if(tab==='add')drawOff()});try{navigator.storage?.persist?.()}catch{}
   syn?.addEventListener?.('voiceschanged',()=>tab==='add'&&drawOff())}
 
 function go(t){stop();tab=t;document.body.dataset.tab=t;shown=true;pick=-1;if(t!=='add')$('vf').value='';for(const x of['watch','add','review','topic','talk'])$(x).hidden=x!==t;document.querySelectorAll('#nav button').forEach(b=>b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));t==='review'?(open=false,drawRev()):draw();if(t==='add')OFF?drawOff():drawLes();if(t==='topic'){ses=null;intro=false;drawTop()}if(t==='talk')OFF?drawRole():drawTalk()}
